@@ -411,14 +411,17 @@ function montarMapa(alvo,opts){opts=opts||{};
   svg.addEventListener('pointerover',(e)=>{if(e.pointerType==='mouse'){const g=e.target.closest('g[data-nome]');if(g)mostrarRotulo(g)}});
   function render(pontos,locais){pontos=pontos||[];locais=locais||[];ultimoR={pontos,locais};const cam=CAMADAS[camada];
     const base=locais.length?locais:pontos;const pts=base.map(o=>[lon2x(o.lng),lat2y(o.lat)]);
-    let cx,cy,half;
+    const rect=svg.getBoundingClientRect();const ratio=(rect.width&&rect.height)?(rect.width/rect.height):1.6;
+    let cx,cy,dx,dy;
     if(pts.length){let mX=1e18,mY=1e18,MX=-1e18,MY=-1e18;pts.forEach(([x,y])=>{mX=Math.min(mX,x);MX=Math.max(MX,x);mY=Math.min(mY,y);MY=Math.max(MY,y)});
-      cx=(mX+MX)/2;cy=(mY+MY)/2;half=Math.max(MX-mX,MY-mY)*.75+260}
-    else{cx=lon2x(-48.49);cy=lat2y(-1.455);half=900}
-    const x0=cx-half,y0=cy-half,W=half*2,H=half*2;
-    const sig=`${base.length}:${cx.toFixed(0)}:${cy.toFixed(0)}:${half.toFixed(0)}`;const recorteMudou=sig!==svg._sig;svg._sig=sig;
-    if(recorteMudou)svg.setAttribute('viewBox',`${x0.toFixed(1)} ${y0.toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`);
-    svg._baseW=W;svg._initVB=`${x0.toFixed(1)} ${y0.toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`;
+      cx=(mX+MX)/2;cy=(mY+MY)/2;dx=MX-mX;dy=MY-mY}
+    else{cx=lon2x(-48.49);cy=lat2y(-1.455);dx=dy=0}
+    const margem=300;let halfW=Math.max(dx/2,(dy/2)*ratio)*1.35+margem;let halfH=halfW/ratio;
+    const W=halfW*2,H=halfH*2,x0=cx-halfW,y0=cy-halfH;
+    const sig=`${base.length}:${cx.toFixed(0)}:${cy.toFixed(0)}:${W.toFixed(0)}:${ratio.toFixed(2)}`;const recorteMudou=sig!==svg._sig;svg._sig=sig;
+    const vb=`${x0.toFixed(1)} ${y0.toFixed(1)} ${W.toFixed(1)} ${H.toFixed(1)}`;
+    if(recorteMudou)svg.setAttribute('viewBox',vb);
+    svg._baseW=W;svg._initVB=vb;
     svg.querySelector('#cf').innerHTML=cidadeFallback(x0,y0,W,H);
     // Zoom de tile dinamico: vista ampla usa tiles "abertos" (poucas imagens).
     let zt=ZB-Math.max(0,Math.ceil(Math.log2(W/(TS*6))));zt=Math.max(4,Math.min(ZB,zt));
