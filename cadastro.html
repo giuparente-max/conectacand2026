@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2b3ea8">
+  <meta name="robots" content="noindex">
+  <title>Cadastro de apoiador</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="tela-entrada" style="display:grid">
+    <div class="cartao-entrada" id="cx">
+      <div class="marca"><div class="selo">CC</div><div><h1 id="titulo">Cadastro de apoiador</h1><p id="sub">Carregando…</p></div></div>
+      <form id="form" class="oculto" autocomplete="on">
+        <div class="campo"><label for="nome">Nome completo *</label><input id="nome" name="nome" required maxlength="160" autocomplete="name"></div>
+        <div class="campo"><label for="telefone">Telefone / WhatsApp com DDD *</label><input id="telefone" name="telefone" required inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(91) 90000-0000"></div>
+        <div class="campo"><label for="municipio">Município</label><input id="municipio" name="municipio" maxlength="120"></div>
+        <div class="campo"><label for="bairro">Bairro</label><input id="bairro" name="bairro" maxlength="120"></div>
+        <div class="campo"><label for="nascimento">Data de nascimento</label><input id="nascimento" name="nascimento" type="date"></div>
+        <!-- campo-isca para robôs: pessoas não veem nem preenchem -->
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Site<input id="site" name="site" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" id="consentimento" required>
+          <span>Autorizo o uso destes dados para contato e comunicação da campanha, conforme a LGPD. Posso pedir a exclusão a qualquer momento.</span></label>
+        <button class="btn btn-primario btn-bloco" type="submit" id="enviar">Enviar cadastro</button>
+      </form>
+      <div id="msg" class="aviso-caixa oculto"></div>
+    </div>
+  </div>
+  <script src="js/comum.js"></script>
+  <script src="js/api-demo.js"></script>
+  <script src="js/cadastro.js"></script>
+</body>
+</html>
